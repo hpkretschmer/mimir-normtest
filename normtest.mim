@@ -1,0 +1,25 @@
+/// # The normtest Plugin {#normtest}
+///
+/// @see mim::plug::normtest
+///
+/// `norm` rules that only the tests load.
+///
+/// [TOC]
+///
+/// ## Types
+///
+/// ### Box
+///
+/// An opaque type indexed by a natural.
+///
+axm Box: Nat → *;
+///
+/// ## Operations
+///
+/// ### pair
+///
+/// `0` for a pair whose two components are packs of each other's length.
+/// The type of a component of length 1 collapses to `Box _`, which only the fallback to Check::match matches.
+///
+axm pair: {T: *} → T → Nat, normalize_pair;
+norm normalize_pair (n m: Nat, x: «n; Box m», y: «m; Box n»): pair (x, y) => 0;

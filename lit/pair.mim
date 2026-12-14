@@ -1,0 +1,9 @@
+// RUN: %mim %s
+
+plugin refly;
+plugin normtest;
+
+// `Box 2` is `«1; Box 2»`, so only the fallback to Check finds `n = 1` and `m = 2` for `a`.
+extern lam collapsed (a: normtest.Box 2, b: «2; normtest.Box 1»): Nat = refly.struc.e (normtest.pair (a, b), 0);
+extern lam plain (a b: «2; normtest.Box 2»): Nat = refly.struc.e (normtest.pair (a, b), 0);
+extern lam mismatch (a: normtest.Box 2, b: «2; normtest.Box 2»): Nat = refly.struc.ne (normtest.pair (a, b), 0);
